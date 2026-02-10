@@ -1,0 +1,161 @@
+[gd_scene load_steps=17 format=3 uid="uid://bl06k73203fyv"]
+
+[ext_resource type="PackedScene" uid="uid://dexjau7ma3r7s" path="res://Personajes/character_body_2d.tscn" id="1_j7cnx"]
+[ext_resource type="Texture2D" uid="uid://c4csjhf34l16g" path="res://recursos jam/Base fondo 1 color.jpg" id="2_8dbli"]
+[ext_resource type="Texture2D" uid="uid://b2wkrqi88oxl5" path="res://recursos jam/Base fondo 2 color.jpg" id="3_4fg20"]
+[ext_resource type="Texture2D" uid="uid://bqyw8b4am6x76" path="res://recursos jam/Base fondo 3 color.jpg" id="4_8j8q3"]
+[ext_resource type="Texture2D" uid="uid://bjt4io3325ev5" path="res://recursos jam/Mueble 1 color.png" id="5_0npsk"]
+[ext_resource type="Texture2D" uid="uid://chushpi3ghl7c" path="res://recursos jam/exclamacion.png" id="6_kfnhr"]
+[ext_resource type="Texture2D" uid="uid://bc5hkc3i68bl1" path="res://recursos jam/Puerta Color.png" id="7_eossg"]
+[ext_resource type="Texture2D" uid="uid://cgciwekjiitsv" path="res://recursos jam/Mesita de noche color.png" id="8_1vvwk"]
+[ext_resource type="Texture2D" uid="uid://tbp7fwx0ea4h" path="res://recursos jam/Baity retrato 100%.png" id="9_jvy7x"]
+[ext_resource type="Script" uid="uid://ci05kcxp0ftmp" path="res://escenas/camera.gd" id="10_n7v5r"]
+[ext_resource type="AudioStream" uid="uid://chvbk2bw4x3h5" path="res://music/Pasillo.mp3" id="11_8dbli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrym5"]
+size = Vector2(40.441063, 35.101334)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_idh7a"]
+vertices = PackedVector2Array(17.867188, 459.02344, 16.132813, 325.09375, 1485.9219, 339, 2363.8516, 465.96094, 2362.1328, 343.9375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(6, 315, 1452, 322, 2372, 334, 2374, 476, 8, 469)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1svxo"]
+size = Vector2(101, 67)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frblt"]
+size = Vector2(100.414246, 118.50126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ttsn"]
+size = Vector2(56, 39)
+
+[node name="escena2" type="Node2D"]
+
+[node name="Protagonista" parent="." instance=ExtResource("1_j7cnx")]
+z_index = 2
+position = Vector2(275, 318)
+scale = Vector2(1.4341867, 1.4341867)
+
+[node name="Area2D" type="Area2D" parent="Protagonista"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Protagonista/Area2D"]
+position = Vector2(4.1835403, -50.08348)
+shape = SubResource("RectangleShape2D_wrym5")
+
+[node name="Node" type="Node" parent="."]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Node"]
+navigation_polygon = SubResource("NavigationPolygon_idh7a")
+
+[node name="Fondo y objetos" type="Node" parent="."]
+
+[node name="BaseFondo1" type="Sprite2D" parent="Fondo y objetos"]
+position = Vector2(430.99997, 239.99998)
+scale = Vector2(0.44288906, 0.44288906)
+texture = ExtResource("2_8dbli")
+
+[node name="BaseFondo2" type="Sprite2D" parent="Fondo y objetos"]
+position = Vector2(1280.9999, 236.99998)
+scale = Vector2(0.44288906, 0.44288906)
+texture = ExtResource("3_4fg20")
+
+[node name="BaseFondo3" type="Sprite2D" parent="Fondo y objetos"]
+position = Vector2(2126, 236.99997)
+scale = Vector2(0.44288906, 0.44288906)
+texture = ExtResource("4_8j8q3")
+
+[node name="Mueble1BajaV2" type="Sprite2D" parent="Fondo y objetos"]
+position = Vector2(563, 295)
+texture = ExtResource("5_0npsk")
+
+[node name="alerta" type="Sprite2D" parent="Fondo y objetos/Mueble1BajaV2"]
+visible = false
+position = Vector2(-2, -90)
+scale = Vector2(0.16012564, 0.16012564)
+texture = ExtResource("6_kfnhr")
+
+[node name="Areamueble" type="Area2D" parent="Fondo y objetos/Mueble1BajaV2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fondo y objetos/Mueble1BajaV2/Areamueble"]
+position = Vector2(-0.5, -43.5)
+shape = SubResource("RectangleShape2D_1svxo")
+
+[node name="Puerta3" type="Sprite2D" parent="Fondo y objetos"]
+position = Vector2(2296, 249)
+scale = Vector2(1.6033592, 1.6033592)
+texture = ExtResource("7_eossg")
+
+[node name="areapuerta2" type="Area2D" parent="Fondo y objetos/Puerta3"]
+
+[node name="cajaopuerta" type="CollisionShape2D" parent="Fondo y objetos/Puerta3/areapuerta2"]
+position = Vector2(-0.31188965, -5.6132507)
+scale = Vector2(1.0000005, 1.0000005)
+shape = SubResource("RectangleShape2D_frblt")
+
+[node name="Puerta2" type="Sprite2D" parent="Fondo y objetos"]
+position = Vector2(139.99974, 249)
+scale = Vector2(1.6033592, 1.6033592)
+texture = ExtResource("7_eossg")
+
+[node name="areapuerta2_1" type="Area2D" parent="Fondo y objetos/Puerta2"]
+
+[node name="cajaopuerta1" type="CollisionShape2D" parent="Fondo y objetos/Puerta2/areapuerta2_1"]
+position = Vector2(-0.31188965, -5.6132507)
+scale = Vector2(1.0000005, 1.0000005)
+shape = SubResource("RectangleShape2D_frblt")
+
+[node name="mesita de noche" type="Sprite2D" parent="Fondo y objetos"]
+z_index = 1
+position = Vector2(1170, 304)
+texture = ExtResource("8_1vvwk")
+
+[node name="areamesa de noche" type="Area2D" parent="Fondo y objetos/mesita de noche"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fondo y objetos/mesita de noche/areamesa de noche"]
+position = Vector2(-2, -47)
+shape = SubResource("RectangleShape2D_8ttsn")
+
+[node name="alerta" type="Sprite2D" parent="Fondo y objetos/mesita de noche"]
+visible = false
+position = Vector2(0, -67)
+scale = Vector2(0.16012564, 0.16012564)
+texture = ExtResource("6_kfnhr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Fondo y objetos"]
+position = Vector2(1731, 114)
+scale = Vector2(0.3822357, 0.3822357)
+texture = ExtResource("9_jvy7x")
+
+[node name="camara corredor 1" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(354, 236)
+scale = Vector2(1.3953708, 1.3953708)
+offset = Vector2(147, 0)
+limit_left = -10000001
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_horizontal_offset = -1.0
+drag_left_margin = 0.36
+drag_top_margin = 0.99
+drag_right_margin = 0.37
+drag_bottom_margin = 1.0
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("10_n7v5r")
+target = NodePath("../Protagonista")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="camara corredor 1"]
+position = Vector2(-253.696, -169.13066)
+scale = Vector2(0.7166554, 0.7166554)
+stream = ExtResource("11_8dbli")
+
+[connection signal="area_entered" from="Protagonista/Area2D" to="Fondo y objetos/Mueble1BajaV2/Areamueble" method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="Protagonista/Area2D" to="Fondo y objetos/Puerta3/areapuerta2" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Protagonista/Area2D" to="Fondo y objetos/Mueble1BajaV2/Areamueble" method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Fondo y objetos/Mueble1BajaV2/Areamueble" to="Protagonista" method="_on_areamueble_area_entered"]
+[connection signal="area_exited" from="Fondo y objetos/Mueble1BajaV2/Areamueble" to="Protagonista" method="_on_areamueble_area_exited"]
+[connection signal="area_entered" from="Fondo y objetos/Puerta3/areapuerta2" to="Protagonista" method="_on_areapuerta_2_area_entered"]
+[connection signal="area_exited" from="Fondo y objetos/Puerta3/areapuerta2" to="Protagonista" method="_on_areapuerta_2_area_exited"]
+[connection signal="area_entered" from="Fondo y objetos/Puerta2/areapuerta2_1" to="Protagonista" method="_on_areapuerta_2_1_area_entered"]
+[connection signal="area_entered" from="Fondo y objetos/mesita de noche/areamesa de noche" to="Protagonista" method="_on_areamesa_de_noche_area_entered"]
+[connection signal="area_exited" from="Fondo y objetos/mesita de noche/areamesa de noche" to="Protagonista" method="_on_areamesa_de_noche_area_exited"]

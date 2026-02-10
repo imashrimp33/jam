@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3 uid="uid://dlx6dtupys017"]
+
+[ext_resource type="Script" uid="uid://dlpkptobl7w0k" path="res://escenas/menu.gd" id="1_2owot"]
+[ext_resource type="Texture2D" uid="uid://c8ve3y0uf0en6" path="res://recursos jam/Pantalla de inicio.jpg" id="2_5t3kx"]
+[ext_resource type="Texture2D" uid="uid://bsiith6lghbch" path="res://recursos jam/PROPUESTA DE LOGO 2.png" id="2_d7r87"]
+[ext_resource type="Texture2D" uid="uid://di7pbyiqcselw" path="res://recursos jam/recurso 2.png" id="3_56ah5"]
+[ext_resource type="Texture2D" uid="uid://ctxmh6bqhsxry" path="res://recursos jam/recurso 1.png" id="4_xqndx"]
+[ext_resource type="AudioStream" uid="uid://chvbk2bw4x3h5" path="res://music/Pasillo.mp3" id="6_56ah5"]
+
+[node name="menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2owot")
+
+[node name="Fondomenu" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5t3kx")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 23.0
+offset_top = -80.0
+offset_right = 323.0
+offset_bottom = 281.0
+grow_vertical = 2
+theme_override_constants/separation = -39
+
+[node name="Jugar" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_56ah5")
+
+[node name="Salir" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("4_xqndx")
+
+[node name="Creditos" type="Button" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Creditos"
+
+[node name="PropuestaDeLogo2" type="Sprite2D" parent="VBoxContainer"]
+position = Vector2(143.00002, -55.000008)
+scale = Vector2(0.07620837, 0.07391178)
+texture = ExtResource("2_d7r87")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_56ah5")
+
+[connection signal="pressed" from="VBoxContainer/Jugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_salir_pressed"]
+[connection signal="pressed" from="VBoxContainer/Creditos" to="." method="_on_creditos_pressed"]

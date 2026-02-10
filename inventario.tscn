@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3 uid="uid://n0swqk4ul6d1"]
+
+[ext_resource type="Texture2D" uid="uid://ci6s24ewepkbe" path="res://recursos jam/recurso 8.png" id="1_xf715"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_smvdb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bnejn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r7ghh"]
+
+[node name="inventario" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xf715")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.59000003
+anchor_top = 0.48100004
+anchor_right = 0.59000003
+anchor_bottom = 0.48100004
+offset_left = -250.80002
+offset_top = -72.88002
+offset_right = 251.19998
+offset_bottom = 69.11998
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 56
+
+[node name="Panel" type="Panel" parent="ColorRect/HBoxContainer"]
+custom_minimum_size = Vector2(122, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_smvdb")
+
+[node name="item1" type="TextureRect" parent="ColorRect/HBoxContainer/Panel"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 11.0
+offset_right = 113.0
+offset_bottom = 132.26666
+
+[node name="Panel2" type="Panel" parent="ColorRect/HBoxContainer"]
+custom_minimum_size = Vector2(122, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bnejn")
+
+[node name="item2" type="TextureRect" parent="ColorRect/HBoxContainer/Panel2"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 9.0
+offset_right = 112.0
+offset_bottom = 130.26666
+
+[node name="Panel3" type="Panel" parent="ColorRect/HBoxContainer"]
+custom_minimum_size = Vector2(122, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_r7ghh")
+
+[node name="item3" type="TextureRect" parent="ColorRect/HBoxContainer/Panel3"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 116.0
+offset_bottom = 128.26666

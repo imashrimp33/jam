@@ -1,0 +1,158 @@
+[gd_scene load_steps=19 format=3 uid="uid://c3vmo3r03i3yj"]
+
+[ext_resource type="Texture2D" uid="uid://c4csjhf34l16g" path="res://recursos jam/Base fondo 1 color.jpg" id="1_0xss6"]
+[ext_resource type="Texture2D" uid="uid://bqyw8b4am6x76" path="res://recursos jam/Base fondo 3 color.jpg" id="2_m8inh"]
+[ext_resource type="Texture2D" uid="uid://b2wkrqi88oxl5" path="res://recursos jam/Base fondo 2 color.jpg" id="3_2pv3j"]
+[ext_resource type="Texture2D" uid="uid://bc5hkc3i68bl1" path="res://recursos jam/Puerta Color.png" id="4_5atmw"]
+[ext_resource type="PackedScene" uid="uid://dexjau7ma3r7s" path="res://Personajes/character_body_2d.tscn" id="5_407ld"]
+[ext_resource type="Texture2D" uid="uid://cudgplu3gflve" path="res://recursos jam/mama.png" id="6_y06w8"]
+[ext_resource type="Texture2D" uid="uid://chushpi3ghl7c" path="res://recursos jam/exclamacion.png" id="7_o6yaq"]
+[ext_resource type="Texture2D" uid="uid://cgciwekjiitsv" path="res://recursos jam/Mesita de noche color.png" id="8_qs3uc"]
+[ext_resource type="Texture2D" uid="uid://chdwygg1cictw" path="res://recursos jam/Cama mama color.png" id="9_sm4it"]
+[ext_resource type="Script" uid="uid://ci05kcxp0ftmp" path="res://escenas/camera.gd" id="10_onv1q"]
+[ext_resource type="Texture2D" uid="uid://bjt4io3325ev5" path="res://recursos jam/Mueble 1 color.png" id="11_xgndf"]
+[ext_resource type="Texture2D" uid="uid://dut0pyokm1thd" path="res://recursos jam/Hoja mama.png" id="12_6t6wg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x4occ"]
+size = Vector2(39.759636, 46.866264)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eav1q"]
+size = Vector2(39.785255, 90.62196)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_x4occ"]
+vertices = PackedVector2Array(1439.0078, 457, 11.078125, 456, 11.90625, 362, 832.03125, 362, 2150, 355.04688, 2150, 457)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1, 466, 1439, 467, 2160, 467, 2160, 345, 832, 352, 2, 352)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6h0p4"]
+size = Vector2(589.66504, 1553.5369)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7cxq"]
+size = Vector2(71, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6rrde"]
+size = Vector2(79.27304, 55.41687)
+
+[node name="Escena3" type="Node2D"]
+
+[node name="Cuarto1" type="Sprite2D" parent="."]
+position = Vector2(360, 239.49997)
+scale = Vector2(0.3743881, 0.4361111)
+texture = ExtResource("1_0xss6")
+
+[node name="Cuarto2" type="Sprite2D" parent="."]
+position = Vector2(1076.9998, 239.49997)
+scale = Vector2(0.3743881, 0.4361111)
+texture = ExtResource("2_m8inh")
+
+[node name="Cuarto3" type="Sprite2D" parent="."]
+position = Vector2(1793.9998, 239.49997)
+scale = Vector2(0.3743881, 0.4361111)
+texture = ExtResource("3_2pv3j")
+
+[node name="Puertamama" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(166, 232.81677)
+scale = Vector2(1.5090683, 1.6225342)
+texture = ExtResource("4_5atmw")
+
+[node name="areapuertamama" type="Area2D" parent="Puertamama"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puertamama/areapuertamama"]
+position = Vector2(-1.9879837, -13.433136)
+scale = Vector2(1.0000004, 1.0000004)
+shape = SubResource("RectangleShape2D_x4occ")
+
+[node name="Protagonista" parent="." instance=ExtResource("5_407ld")]
+z_index = 2
+position = Vector2(342, 315)
+scale = Vector2(1.8097153, 1.8097153)
+
+[node name="Area2D" type="Area2D" parent="Protagonista"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Protagonista/Area2D"]
+position = Vector2(4.97316, -21.550308)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_eav1q")
+
+[node name="Navegacion" type="Node" parent="."]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Navegacion"]
+navigation_polygon = SubResource("NavigationPolygon_x4occ")
+
+[node name="Mama" type="Sprite2D" parent="Navegacion"]
+z_index = 1
+position = Vector2(1968, 312)
+scale = Vector2(0.17637163, 0.17637163)
+texture = ExtResource("6_y06w8")
+
+[node name="Areamama" type="Area2D" parent="Navegacion/Mama"]
+
+[node name="colisionmama" type="CollisionShape2D" parent="Navegacion/Mama/Areamama"]
+position = Vector2(-17.009079, -45.358765)
+scale = Vector2(1.0000007, 1.0000007)
+shape = SubResource("RectangleShape2D_6h0p4")
+
+[node name="alerta" type="Sprite2D" parent="Navegacion/Mama"]
+visible = false
+position = Vector2(-119.066086, -1031.9121)
+texture = ExtResource("7_o6yaq")
+
+[node name="MesitaDeNochemama" type="Sprite2D" parent="Navegacion"]
+position = Vector2(1525, 306)
+texture = ExtResource("8_qs3uc")
+
+[node name="alerta" type="Sprite2D" parent="Navegacion/MesitaDeNochemama"]
+visible = false
+position = Vector2(-2, -90)
+scale = Vector2(0.16012564, 0.16012564)
+texture = ExtResource("7_o6yaq")
+
+[node name="areamesamama" type="Area2D" parent="Navegacion/MesitaDeNochemama"]
+position = Vector2(8, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Navegacion/MesitaDeNochemama/areamesamama"]
+position = Vector2(-7.5, 4.5)
+shape = SubResource("RectangleShape2D_d7cxq")
+
+[node name="CamaMamaColor" type="Sprite2D" parent="Navegacion"]
+position = Vector2(1893, 331)
+scale = Vector2(1.4275781, 1.1760467)
+texture = ExtResource("9_sm4it")
+
+[node name="camara habitacion" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(342, 315)
+scale = Vector2(1.8097153, 1.8097153)
+offset = Vector2(0, -70)
+script = ExtResource("10_onv1q")
+target = NodePath("../Protagonista")
+
+[node name="Estante mama" type="Sprite2D" parent="."]
+position = Vector2(998, 279)
+scale = Vector2(1.211004, 1.211004)
+texture = ExtResource("11_xgndf")
+
+[node name="alerta" type="Sprite2D" parent="Estante mama"]
+visible = false
+position = Vector2(-2, -90)
+scale = Vector2(0.16012564, 0.16012564)
+texture = ExtResource("7_o6yaq")
+
+[node name="areamueblemama" type="Area2D" parent="Estante mama"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Estante mama/areamueblemama"]
+position = Vector2(-2.477295, -17.708435)
+shape = SubResource("RectangleShape2D_6rrde")
+
+[node name="HojaMama" type="Sprite2D" parent="."]
+position = Vector2(1833, 313)
+scale = Vector2(0.28382704, 0.30118313)
+texture = ExtResource("12_6t6wg")
+
+[connection signal="area_entered" from="Puertamama/areapuertamama" to="Protagonista" method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="Navegacion/Mama/Areamama" to="Protagonista" method="_on_areamama_area_entered"]
+[connection signal="area_exited" from="Navegacion/Mama/Areamama" to="Protagonista" method="_on_areamama_area_exited"]
+[connection signal="area_entered" from="Navegacion/MesitaDeNochemama/areamesamama" to="Protagonista" method="_on_areamesamama_area_entered"]
+[connection signal="area_exited" from="Navegacion/MesitaDeNochemama/areamesamama" to="Protagonista" method="_on_areamesamama_area_exited"]
+[connection signal="area_entered" from="Estante mama/areamueblemama" to="Protagonista" method="_on_areamueblemama_area_entered"]
+[connection signal="area_exited" from="Estante mama/areamueblemama" to="Protagonista" method="_on_areamueblemama_area_exited"]

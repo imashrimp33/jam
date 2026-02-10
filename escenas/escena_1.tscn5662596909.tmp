@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://b0m8c54gwamc4"]
+
+[ext_resource type="Texture2D" uid="uid://b0ibyrcl2xljp" path="res://recursos jam/Bocetos calle.jpg" id="1_u2yvm"]
+[ext_resource type="PackedScene" uid="uid://dexjau7ma3r7s" path="res://Personajes/character_body_2d.tscn" id="2_0mg33"]
+[ext_resource type="Texture2D" uid="uid://cnb1n6jj7vyy0" path="res://recursos jam/Puerta 1.png" id="3_rjdl1"]
+[ext_resource type="Script" uid="uid://cbyihhew16abk" path="res://escenas/puertas.gd" id="4_meahv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccuqr"]
+size = Vector2(42.073494, 47.557037)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_meahv"]
+vertices = PackedVector2Array(708, 464.03906, 11.890625, 466.95313, 11.1015625, 388, 708, 388)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1, 378, 140, 378, 324, 378, 483, 378, 718, 378, 718, 474, 2, 477)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_di1s0"]
+size = Vector2(64.75372, 46.693787)
+
+[node name="Escena1" type="Node2D"]
+
+[node name="BocetosCalle" type="Sprite2D" parent="."]
+position = Vector2(360.49997, 240.27553)
+scale = Vector2(0.3723958, 0.44208232)
+texture = ExtResource("1_u2yvm")
+
+[node name="Protagonista" parent="." instance=ExtResource("2_0mg33")]
+z_index = 1
+position = Vector2(76, 364)
+scale = Vector2(0.66550213, 0.5677395)
+metadata/_edit_group_ = true
+
+[node name="Area2D" type="Area2D" parent="Protagonista"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Protagonista/Area2D"]
+position = Vector2(4.5078735, -44.914978)
+shape = SubResource("RectangleShape2D_ccuqr")
+
+[node name="Navegacion" type="Node" parent="."]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Navegacion"]
+navigation_polygon = SubResource("NavigationPolygon_meahv")
+
+[node name="Puerta1" type="Sprite2D" parent="."]
+position = Vector2(512, 342)
+scale = Vector2(0.4632936, 0.4632936)
+texture = ExtResource("3_rjdl1")
+
+[node name="Area2D" type="Area2D" parent="Puerta1"]
+script = ExtResource("4_meahv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta1/Area2D"]
+position = Vector2(-2.1584697, 19.426096)
+shape = SubResource("RectangleShape2D_di1s0")
+
+[node name="alerta" type="Sprite2D" parent="Puerta1"]
+visible = false
+
+[connection signal="area_entered" from="Protagonista/Area2D" to="Puerta1/Area2D" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Protagonista/Area2D" to="Puerta1/Area2D" method="_on_area_2d_area_exited"]

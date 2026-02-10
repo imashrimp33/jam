@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://cuj5d6vbgds4s"]
+
+[ext_resource type="Texture2D" uid="uid://bqyw8b4am6x76" path="res://recursos jam/Base fondo 3 color.jpg" id="1_1po0m"]
+[ext_resource type="PackedScene" uid="uid://dexjau7ma3r7s" path="res://Personajes/character_body_2d.tscn" id="2_6cao6"]
+[ext_resource type="Texture2D" uid="uid://bc5hkc3i68bl1" path="res://recursos jam/Puerta Color.png" id="3_5ivyf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5toyn"]
+size = Vector2(40.441063, 35.101334)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1e5c"]
+size = Vector2(52.2005, 53.848434)
+
+[node name="separador de habitaciones" type="Node2D"]
+
+[node name="Intercepcion" type="Sprite2D" parent="."]
+position = Vector2(430.99997, 239.99998)
+scale = Vector2(0.44288906, 0.44288906)
+texture = ExtResource("1_1po0m")
+
+[node name="Protagonista" parent="." instance=ExtResource("2_6cao6")]
+z_index = 2
+position = Vector2(433, 320.00003)
+scale = Vector2(1.4341867, 1.4341867)
+
+[node name="Area2D" type="Area2D" parent="Protagonista"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Protagonista/Area2D"]
+position = Vector2(4.1835403, -50.08348)
+shape = SubResource("RectangleShape2D_5toyn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(121, 271.00003)
+scale = Vector2(1.4367679, 1.4367679)
+texture = ExtResource("3_5ivyf")
+
+[node name="puertaalcuartodepapa" type="Area2D" parent="Sprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/puertaalcuartodepapa"]
+position = Vector2(-6.6120605, -16.924225)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_h1e5c")

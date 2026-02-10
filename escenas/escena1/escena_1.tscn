@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://b0m8c54gwamc4"]
+
+[ext_resource type="Script" uid="uid://b7sepcl2mmtfj" path="res://escenas/escena1/escena_1.gd" id="1_obdu0"]
+[ext_resource type="Texture2D" uid="uid://beohhqv0roww2" path="res://recursos jam/Primera escena.jpg" id="1_rjdl1"]
+[ext_resource type="PackedScene" uid="uid://dexjau7ma3r7s" path="res://Personajes/character_body_2d.tscn" id="2_0mg33"]
+[ext_resource type="Texture2D" uid="uid://bc5hkc3i68bl1" path="res://recursos jam/Puerta Color.png" id="3_rjdl1"]
+[ext_resource type="AudioStream" uid="uid://chvbk2bw4x3h5" path="res://music/Pasillo.mp3" id="5_2viyf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccuqr"]
+size = Vector2(42.073494, 47.557037)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_meahv"]
+vertices = PackedVector2Array(708.8906, 460.0078, 12, 460.97656, 12, 388, 708.1094, 388)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(2, 378, 140, 378, 324, 378, 483, 378, 718, 378, 719, 470, 2, 471)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_meahv"]
+size = Vector2(101.44751, 110.08142)
+
+[node name="Escena1" type="Node2D"]
+script = ExtResource("1_obdu0")
+
+[node name="BocetosCalle" type="Sprite2D" parent="."]
+position = Vector2(360.49997, 240.27553)
+scale = Vector2(0.3723958, 0.44208232)
+texture = ExtResource("1_rjdl1")
+
+[node name="Protagonista" parent="." instance=ExtResource("2_0mg33")]
+z_index = 1
+position = Vector2(76, 364)
+scale = Vector2(0.66550213, 0.5677395)
+metadata/_edit_group_ = true
+
+[node name="Area2D" type="Area2D" parent="Protagonista"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Protagonista/Area2D"]
+position = Vector2(4.5078735, -44.914978)
+shape = SubResource("RectangleShape2D_ccuqr")
+
+[node name="Navegacion" type="Node" parent="."]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Navegacion"]
+position = Vector2(0, 2)
+navigation_polygon = SubResource("NavigationPolygon_meahv")
+
+[node name="Puerta1" type="Sprite2D" parent="."]
+position = Vector2(542, 346)
+scale = Vector2(0.39729232, 0.39729232)
+texture = ExtResource("3_rjdl1")
+
+[node name="areapuerta1" type="Area2D" parent="Puerta1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta1/areapuerta1"]
+position = Vector2(-1.0792236, -9.713074)
+shape = SubResource("RectangleShape2D_meahv")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_2viyf")
+
+[connection signal="area_entered" from="Protagonista/Area2D" to="Puerta1/areapuerta1" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Protagonista/Area2D" to="Puerta1/areapuerta1" method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Puerta1/areapuerta1" to="Protagonista" method="_on_areapuerta_1_area_entered"]
